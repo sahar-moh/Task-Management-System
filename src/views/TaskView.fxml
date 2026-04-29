@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainPane" prefHeight="650.0" prefWidth="1100.0"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controllers.TaskViewController">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="File">
+                    <items>
+                        <MenuItem text="Exit" onAction="#handleExit" />
+                    </items>
+                </Menu>
+
+                <Menu text="Appearance">
+                    <items>
+                        <Menu text="Font Family">
+                            <items>
+                                <MenuItem text="Arial" onAction="#setFontArial" />
+                                <MenuItem text="Tahoma" onAction="#setFontTahoma" />
+                            </items>
+                        </Menu>
+
+                        <Menu text="Font Size">
+                            <items>
+                                <MenuItem text="14" onAction="#setFontSize14" />
+                                <MenuItem text="18" onAction="#setFontSize18" />
+                            </items>
+                        </Menu>
+
+                        <Menu text="Font Style">
+                            <items>
+                                <MenuItem text="Normal" onAction="#setNormalStyle" />
+                                <MenuItem text="Bold" onAction="#setBold" />
+                                <MenuItem text="Italic" onAction="#setItalic" />
+                            </items>
+                        </Menu>
+                    </items>
+                </Menu>
+
+                <Menu text="Help">
+                    <items>
+                        <MenuItem text="About" onAction="#handleAbout" />
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <left>
+        <VBox spacing="10.0" prefWidth="250.0" style="-fx-background-color: #f1f1f1;">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+            </padding>
+
+            <Label text="Add New Task" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <Label text="Title:" />
+            <TextField fx:id="titleField" promptText="Enter task title" />
+
+            <Label text="Status:" />
+            <ComboBox fx:id="statusComboBox" prefWidth="220.0" />
+
+            <Label text="Added By:" />
+            <TextField fx:id="addedByField" promptText="Enter user name" />
+
+            <Label text="Creation Date:" />
+            <DatePicker fx:id="creationDatePicker" prefWidth="220.0" />
+
+            <Button text="Add Task" onAction="#handleAddTask" prefWidth="220.0"
+                    style="-fx-font-weight: bold;" />
+
+            <Separator />
+
+            <Label text="Search User:" />
+            <TextField fx:id="userSearchField" promptText="Ali or Sami" />
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="10.0">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+            </padding>
+
+            <Label text="All Tasks" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <ListView fx:id="tasksListView" prefHeight="420.0" />
+
+            <Label text="Results:" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+            <TextArea fx:id="resultArea" prefHeight="130.0" wrapText="true" editable="false" />
+        </VBox>
+    </center>
+
+    <right>
+        <VBox spacing="10.0" prefWidth="250.0" style="-fx-background-color: #f1f1f1;">
+            <padding>
+                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0" />
+            </padding>
+
+            <Label text="Operations" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+            <Button text="Show All Tasks" onAction="#handleShowAllTasks" prefWidth="220.0" />
+
+            <Button text="Tasks By User" onAction="#handleTasksByUser" prefWidth="220.0" />
+
+            <Button text="Earliest 4 Tasks" onAction="#handleEarliestTasks" prefWidth="220.0" />
+
+            <Button text="Start With A / 7 Letters" onAction="#handleStartWithA" prefWidth="220.0" />
+
+            <Button text="Most Active User" onAction="#handleMostActiveUser" prefWidth="220.0" />
+
+            <Button text="Count Open / Closed" onAction="#handleCountStatus" prefWidth="220.0" />
+
+            <Button text="Count Tasks By User" onAction="#handleCountTasksByUser" prefWidth="220.0" />
+        </VBox>
+    </right>
+
+    <bottom>
+        <HBox spacing="25.0" style="-fx-background-color: #dddddd;">
+            <padding>
+                <Insets top="12.0" right="15.0" bottom="12.0" left="15.0" />
+            </padding>
+
+            <Label fx:id="totalTasksLabel" text="Total Tasks: 0" style="-fx-font-weight: bold;" />
+            <Label fx:id="openTasksLabel" text="Open: 0" style="-fx-font-weight: bold;" />
+            <Label fx:id="closedTasksLabel" text="Closed: 0" style="-fx-font-weight: bold;" />
+        </HBox>
+    </bottom>
+
+</BorderPane>
